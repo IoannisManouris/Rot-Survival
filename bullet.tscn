@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://5eyjwqphespe"]
+
+[ext_resource type="Script" path="res://BulletHandler.gd" id="1_h7paw"]
+[ext_resource type="Texture2D" uid="uid://npv6fdbs5hq3" path="res://Colours/bulletColour.png" id="2_bge66"]
+[ext_resource type="AudioStream" uid="uid://cqvys7uakwgbt" path="res://SFX/Weapons/hitSFX.mp3" id="3_6oc1f"]
+[ext_resource type="AudioStream" uid="uid://dtygglmdmhomc" path="res://SFX/Weapons/killSFX.mp3" id="4_mtxvy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghq2j"]
+size = Vector2(20.5, 5.625)
+
+[node name="Bullet" type="Area2D"]
+position = Vector2(-319, 0)
+script = ExtResource("1_h7paw")
+metadata/Damage = 0.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 2.38419e-07)
+scale = Vector2(0.0106771, 0.00416666)
+texture = ExtResource("2_bge66")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.1875)
+shape = SubResource("RectangleShape2D_ghq2j")
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(319, 0)
+stream = ExtResource("3_6oc1f")
+volume_db = 5.0
+
+[node name="KillSFX" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(319, 0)
+stream = ExtResource("4_mtxvy")
+volume_db = 5.0

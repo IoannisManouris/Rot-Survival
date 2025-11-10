@@ -1,0 +1,181 @@
+[gd_scene load_steps=11 format=3 uid="uid://dtx4p7g56utr2"]
+
+[ext_resource type="Texture2D" uid="uid://bu3o370yy0fn3" path="res://icon.svg" id="1_ipeik"]
+[ext_resource type="Script" path="res://Movement.gd" id="1_wuwn3"]
+[ext_resource type="Texture2D" uid="uid://uwo7mdjib8qg" path="res://background map.png" id="3_mos4c"]
+[ext_resource type="Texture2D" uid="uid://cr4mp2ot34mmn" path="res://Weapons/pistol.png" id="3_vd17m"]
+[ext_resource type="Script" path="res://EnemyMovement.gd" id="4_4mord"]
+[ext_resource type="Script" path="res://WeaponMovement.gd" id="4_unsrh"]
+[ext_resource type="Texture2D" uid="uid://dhdho48gl03hs" path="res://Enemies/brainrot child.png" id="5_fr6xo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_js0cm"]
+size = Vector2(61.75, 59.875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lt7o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_civek"]
+size = Vector2(16.1704, 19.3703)
+
+[node name="FightArea" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+script = ExtResource("1_wuwn3")
+metadata/Speed = 500.0
+metadata/Health = 15.0
+
+[node name="Character" type="Sprite2D" parent="Player"]
+position = Vector2(-1.43051e-06, -4.76837e-07)
+scale = Vector2(0.480469, 0.46875)
+texture = ExtResource("1_ipeik")
+
+[node name="Pistol" type="Sprite2D" parent="Player/Character"]
+position = Vector2(-85.3333, 1.02123e-06)
+rotation = -0.000701666
+scale = Vector2(0.250392, 0.231591)
+texture = ExtResource("3_vd17m")
+
+[node name="WeaponMovement" type="Node" parent="Player/Character/Pistol"]
+script = ExtResource("4_unsrh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_js0cm")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="Map" type="Sprite2D" parent="."]
+show_behind_parent = true
+scale = Vector2(1.36, 1.32)
+texture = ExtResource("3_mos4c")
+
+[node name="Barrier" type="StaticBody2D" parent="Map"]
+position = Vector2(-214.706, -454.545)
+scale = Vector2(46.6706, -5.58236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Barrier"]
+shape = SubResource("RectangleShape2D_0lt7o")
+
+[node name="Barrier2" type="StaticBody2D" parent="Map"]
+position = Vector2(-725.735, -0.757576)
+scale = Vector2(4.3765, -51.3096)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Barrier2"]
+shape = SubResource("RectangleShape2D_0lt7o")
+
+[node name="Barrier3" type="StaticBody2D" parent="Map"]
+position = Vector2(-636.03, 406.061)
+scale = Vector2(4.3765, -10.5218)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Barrier3"]
+shape = SubResource("RectangleShape2D_0lt7o")
+
+[node name="Barrier5" type="StaticBody2D" parent="Map"]
+position = Vector2(655.882, 70.4546)
+scale = Vector2(4.3765, -32.8862)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Barrier5"]
+shape = SubResource("RectangleShape2D_0lt7o")
+
+[node name="Barrier6" type="StaticBody2D" parent="Map"]
+position = Vector2(567.647, 346.212)
+scale = Vector2(4.3765, -4.52176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Barrier6"]
+shape = SubResource("RectangleShape2D_0lt7o")
+
+[node name="Barrier7" type="StaticBody2D" parent="Map"]
+position = Vector2(528.677, -379.546)
+scale = Vector2(32.7589, -13.0975)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Barrier7"]
+position = Vector2(-0.861691, 0.314865)
+shape = SubResource("RectangleShape2D_civek")
+
+[node name="Barrier4" type="StaticBody2D" parent="Map"]
+position = Vector2(88.2353, 451.515)
+scale = Vector2(68.1335, -5.94771)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Barrier4"]
+shape = SubResource("RectangleShape2D_0lt7o")
+
+[node name="Enemies" type="Node" parent="."]
+
+[node name="Enemy" type="CharacterBody2D" parent="Enemies"]
+position = Vector2(163, -37)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("4_4mord")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Enemy"]
+position = Vector2(-1.43051e-06, -4.76837e-07)
+scale = Vector2(0.16047, 0.157081)
+texture = ExtResource("5_fr6xo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Enemy"]
+position = Vector2(0.125, 0.0625)
+scale = Vector2(0.25, 0.33)
+shape = SubResource("RectangleShape2D_js0cm")
+
+[node name="Enemy2" type="CharacterBody2D" parent="Enemies"]
+position = Vector2(163, 133)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("4_4mord")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Enemy2"]
+position = Vector2(-1.43051e-06, -4.76837e-07)
+scale = Vector2(0.16047, 0.157081)
+texture = ExtResource("5_fr6xo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Enemy2"]
+position = Vector2(0.125, 0.0625)
+scale = Vector2(0.25, 0.33)
+shape = SubResource("RectangleShape2D_js0cm")
+
+[node name="Enemy3" type="CharacterBody2D" parent="Enemies"]
+position = Vector2(-160, 133)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("4_4mord")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Enemy3"]
+position = Vector2(-1.43051e-06, -4.76837e-07)
+scale = Vector2(0.16047, 0.157081)
+texture = ExtResource("5_fr6xo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Enemy3"]
+position = Vector2(0.125, 0.0625)
+scale = Vector2(0.25, 0.33)
+shape = SubResource("RectangleShape2D_js0cm")
+
+[node name="Enemy4" type="CharacterBody2D" parent="Enemies"]
+position = Vector2(-160, -67)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("4_4mord")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Enemy4"]
+position = Vector2(-1.43051e-06, -4.76837e-07)
+scale = Vector2(0.16047, 0.157081)
+texture = ExtResource("5_fr6xo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Enemy4"]
+position = Vector2(0.125, 0.0625)
+scale = Vector2(0.25, 0.33)
+shape = SubResource("RectangleShape2D_js0cm")
+
+[node name="Enemy5" type="CharacterBody2D" parent="Enemies"]
+position = Vector2(445, -67)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("4_4mord")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Enemy5"]
+position = Vector2(-1.43051e-06, -4.76837e-07)
+scale = Vector2(0.16047, 0.157081)
+texture = ExtResource("5_fr6xo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Enemy5"]
+position = Vector2(0.125, 0.0625)
+scale = Vector2(0.25, 0.33)
+shape = SubResource("RectangleShape2D_js0cm")
